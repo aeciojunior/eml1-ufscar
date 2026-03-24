@@ -1,0 +1,21 @@
+# =============================================================================
+# Docker Compose - Pipeline ETL
+# =============================================================================
+# Facilita a execução do pipeline com volume persistente para o banco de dados.
+# Uso: docker compose up
+
+services:
+  etl-pipeline:
+    build: .
+    image: etl-pipeline-python:latest
+    container_name: etl-pipeline
+    environment:
+      - API_BASE_URL=https://jsonplaceholder.typicode.com
+      - DB_PATH=/app/data/etl_data.db
+    volumes:
+      # Volume nomeado para persistir o banco SQLite entre execuções
+      - etl-data:/app/data
+
+volumes:
+  etl-data:
+    driver: local

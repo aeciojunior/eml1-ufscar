@@ -1,0 +1,12 @@
+# Arquivos e diretórios ignorados no build Docker
+__pycache__
+*.pyc
+*.pyo
+.git
+.gitignore
+.env
+*.md
+docs/
+data/*.db
+.vscode/
+.idea/
